@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三重県高校入試 英語問題集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            border-left: 5px solid #764ba2;
+            padding-left: 20px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        
+        .question {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .question-text {
+            font-size: 1.05em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        
+        .english-text {
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+            line-height: 2;
+            color: #333;
+            margin: 15px 0;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .answer {
+            display: none;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .answer strong:first-child {
+            color: #d32f2f;
+            font-size: 1.1em;
+        }
+        
+        .answer.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .choices {
+            margin: 15px 0;
+        }
+        
+        .choice {
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .note {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95em;
+        }
+        
+        .vocab-list {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .vocab-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .vocab-en {
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .vocab-jp {
+            color: #666;
+            margin-left: 15px;
+        }
+        
+        .passage {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .underline {
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        .bracket {
+            color: #764ba2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = '解答を表示';
+            } else {
+                answer.classList.add('show');
+                button.textContent = '解答を非表示';
+            }
+        }
+    </script>
+    <div class="container">
+        <h1>三重県高校入試対策 英語問題集</h1>
+        <p class="subtitle">北勢部の入試傾向を分析した総合問題集</p>
+
+        <!-- Section 1: 長文読解 -->
+        <div class="section">
+            <h2>第1部 長文読解問題</h2>
+            
+            <h3>問題1 環境保護についての長文</h3>
+            <div class="passage">
+                <p class="english-text">
+                    Last summer, I visited my grandmother in Yokkaichi. She lives near the beautiful Suzuka Mountains. One morning, she took me to a local park where many volunteers were <span class="underline">collecting trash</span>. I was surprised to see so many people working together to clean the environment.
+                </p>
+                <p class="english-text">
+                    My grandmother told me that this activity started five years ago. At first, only ten people joined, but now more than fifty people come every month. They not only pick up trash but also plant trees and flowers. The leader of the group, Mr. Tanaka, said, "We want to <span class="underline">①( )</span> our beautiful nature for future generations."
+                </p>
+                <p class="english-text">
+                    I decided to join them. It was hard work, but I felt happy when I saw the clean park. After three hours, we collected <span class="bracket">[ A: five / B: fifty / C: five hundred ]</span> bags of trash. Mr. Tanaka thanked everyone and said, "Your small actions can make a big difference."
+                </p>
+                <p class="english-text">
+                    This experience taught me an important lesson. We don't need to do something big to help the environment. Even small actions, when many people do them together, can create great changes. I want to start a similar activity at my school.
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 下線部の意味に最も近いものを選びなさい。</p>
+                <div class="choices">
+                    <div class="choice">ア gathering rubbish</div>
+                    <div class="choice">イ throwing away garbage</div>
+                    <div class="choice">ウ buying new things</div>
+                    <div class="choice">エ making paper bags</div>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> ア gathering rubbish<br>
+                    <strong>解説:</strong> "collecting trash" はゴミを集めるという意味。"gathering rubbish" も同じ意味です。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 ①の空所に入る最も適切な語を書きなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> protect / keep / save など<br>
+                    <strong>解説:</strong> 「未来の世代のために美しい自然を守りたい」という文脈から、protect（保護する）やkeep（保つ）が適切。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 [ A / B / C ] から、本文の内容に合うものを選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> B (fifty)<br>
+                    <strong>解説:</strong> 50人以上が参加していることから、50袋のゴミを集めたと考えるのが自然。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 本文の内容について、次の質問に英語で答えなさい。<br>
+                When did the cleaning activity start?</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> It started five years ago.<br>
+                    <strong>解説:</strong> 第2段落の "this activity started five years ago" から判断。
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: 対話文 -->
+        <div class="section">
+            <h2>第2部 対話文問題</h2>
+            
+            <h3>問題2 留学生との会話</h3>
+            <div class="passage">
+                <p class="english-text">
+                    <strong>Yuki:</strong> Hi, Tom! How was your weekend?<br>
+                    <strong>Tom:</strong> It was great! I visited Nagashima Spa Land with my host family.<br>
+                    <strong>Yuki:</strong> Really? <span class="underline">①( ア I've never been there / イ I've been there / ウ I'll go there )</span> before. How was it?<br>
+                    <strong>Tom:</strong> It was amazing! The roller coasters were so exciting. But I was a little scared at first.<br>
+                    <strong>Yuki:</strong> I can imagine. <span class="underline">②( )</span>?<br>
+                    <strong>Tom:</strong> We stayed there for about six hours. We also enjoyed the hot springs.<br>
+                    <strong>Yuki:</strong> Sounds wonderful! I want to go there sometime.<br>
+                    <strong>Tom:</strong> You should! <span class="bracket">[ あなたも気に入ると思う ]</span>.
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 ①の空所に入る最も適切なものを選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> ア I've never been there<br>
+                    <strong>解説:</strong> 後の質問 "How was it?" から、行ったことがないことがわかる。現在完了の経験用法。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 ②の空所に入る最も適切な質問文を英語で書きなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> How long did you stay there?<br>
+                    <strong>解説:</strong> 答えが "about six hours" なので、滞在時間を尋ねる疑問文が適切。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 [ ]内の日本文を英語にしなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> I think you'll like it. / I'm sure you'll enjoy it.<br>
+                    <strong>解説:</strong> 「気に入る」は like や enjoy で表現。未来の推量なので will を使用。
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: 文法・語彙問題 -->
+        <div class="section">
+            <h2>第3部 文法・語彙問題</h2>
+            
+            <h3>問題3 適切な語句の選択</h3>
+            <div class="question">
+                <p class="question-text">問1 次の文の( )に入る最も適切なものを選びなさい。<br>
+                This is the book ( ) I bought yesterday.</p>
+                <div class="choices">
+                    <div class="choice">ア who</div>
+                    <div class="choice">イ which</div>
+                    <div class="choice">ウ where</div>
+                    <div class="choice">エ when</div>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> イ which<br>
+                    <strong>解説:</strong> 先行詞が "the book"（もの）なので、which または that を使う。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 次の文の( )に入る最も適切なものを選びなさい。<br>
+                If it ( ) tomorrow, we will cancel the picnic.</p>
+                <div class="choices">
+                    <div class="choice">ア rain</div>
+                    <div class="choice">イ rains</div>
+                    <div class="choice">ウ will rain</div>
+                    <div class="choice">エ rained</div>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> イ rains<br>
+                    <strong>解説:</strong> if節では未来のことでも現在形を使う。主語が it なので三人称単数の -s をつける。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 次の日本文を英語にしなさい。<br>
+                私は英語を勉強するために図書館に行きます。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> I go to the library to study English.<br>
+                    <strong>解説:</strong> 「~するために」は不定詞の副詞的用法 "to + 動詞の原形" で表現。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 次の2つの文がほぼ同じ意味になるように、( )に適切な語を書きなさい。<br>
+                My sister can speak English well.<br>
+                My sister is ( ) ( ) speaking English.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> good at<br>
+                    <strong>解説:</strong> "be good at ~ing" で「~が上手である」という意味。can と同じ意味を表現できる。
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: 英作文 -->
+        <div class="section">
+            <h2>第4部 英作文問題</h2>
+            
+            <h3>問題4 条件英作文</h3>
+            <div class="question">
+                <p class="question-text">問1 あなたの将来の夢について、20語以上の英文で書きなさい。</p>
+                <div class="note">
+                    <strong>ポイント:</strong><br>
+                    ・職業名を明確に述べる<br>
+                    ・なぜその仕事に興味があるのか理由を書く<br>
+                    ・そのために今何をしているか、または何をする予定か
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答例を表示</button>
+                <div class="answer">
+                    <strong>解答例:</strong><br>
+                    I want to be a teacher in the future. I like children and I enjoy teaching. My math teacher is very kind and helps me a lot. I want to be like her. To achieve my dream, I study hard every day and help my younger brother with his homework.<br>
+                    <strong>(48語)</strong>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 次の日本文を英語にしなさい。<br>
+                もし明日晴れたら、私たちは海に行く予定です。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> If it is sunny tomorrow, we will go to the sea. / If it's sunny tomorrow, we are going to go to the sea.<br>
+                    <strong>解説:</strong> if節の未来は現在形で表現。主節は will または be going to を使用。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 次の状況を読んで、あなたならどうするか英語で書きなさい。(15語以上)<br>
+                <strong>状況:</strong> あなたは電車の中で、お年寄りが立っているのを見かけました。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答例を表示</button>
+                <div class="answer">
+                    <strong>解答例:</strong><br>
+                    I will stand up and offer my seat to the elderly person. I think it's important to help people who need support.<br>
+                    <strong>(23語)</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: 長文読解2 -->
+        <div class="section">
+            <h2>第5部 長文読解問題(2)</h2>
+            
+            <h3>問題5 スピーチ文</h3>
+            <div class="passage">
+                <p class="english-text">
+                    Good morning, everyone. My name is Kenji Yamada. Today, I want to talk about <span class="underline">the importance of learning English</span>.
+                </p>
+                <p class="english-text">
+                    Three years ago, I couldn't speak English at all. I was afraid of making mistakes. But my English teacher, Ms. Brown, always encouraged me. She said, "Don't be afraid of mistakes. They help you learn." Her words changed my life.
+                </p>
+                <p class="english-text">
+                    Last summer, I had a chance to visit Australia as an exchange student. At first, I couldn't understand what people were saying. But I tried to communicate with them every day. <span class="bracket">①</span> I made many friends and learned a lot about Australian culture.
+                </p>
+                <p class="english-text">
+                    Now, I enjoy studying English. I read English books and watch English movies. <span class="underline">②It has opened many doors for me</span>. I can communicate with people from different countries and learn about their cultures.
+                </p>
+                <p class="english-text">
+                    So, my advice to you is: <span class="bracket">[ A: never give up / B: study alone / C: avoid mistakes ]</span>. Learning a language takes time, but if you keep trying, you will succeed. Thank you for listening.
+                </p>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問1 下線部①の内容を表す最も適切なものを選びなさい。</p>
+                <div class="choices">
+                    <div class="choice">ア studying English</div>
+                    <div class="choice">イ making mistakes</div>
+                    <div class="choice">ウ visiting Australia</div>
+                    <div class="choice">エ reading books</div>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> ア studying English<br>
+                    <strong>解説:</strong> スピーチ全体が英語学習の重要性についてであり、②の直前で「今は英語を勉強するのが楽しい」と述べているため。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問2 下線部②を日本語に訳しなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> それ(英語)は私に多くの扉を開いてくれた / それは私に多くの機会を与えてくれた<br>
+                    <strong>解説:</strong> "open doors" は「機会を与える」「可能性を広げる」という慣用表現。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問3 ①に入る最も適切な文を選びなさい。</p>
+                <div class="choices">
+                    <div class="choice">ア So I decided to go back to Japan soon.</div>
+                    <div class="choice">イ Gradually, my English improved.</div>
+                    <div class="choice">ウ I gave up trying to speak English.</div>
+                    <div class="choice">エ I started to hate English.</div>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> イ Gradually, my English improved.<br>
+                    <strong>解説:</strong> 「毎日コミュニケーションを試みた」後、「友達ができて文化を学んだ」という流れから、徐々に英語が上達したことがわかる。
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">問4 [ A / B / C ] から、筆者のアドバイスとして最も適切なものを選びなさい。</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">解答を表示</button>
+                <div class="answer">
+                    <strong>正解:</strong> A (never give up)<br>
+                    <strong>解説:</strong> 最後に「続ければ成功する」と述べており、「諦めない」ことの重要性を伝えている。
+                </div>
+            </div>
+        </div>
+
+        <!-- 重要表現集 -->
+        <div class="section">
+            <h2>覚えておきたい重要表現</h2>
+            
+            <div class="vocab-list">
+                <h3>頻出イディオム・熟語</h3>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">be good at ~</span>
+                    <span class="vocab-jp">~が得意である</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">be interested in ~</span>
+                    <span class="vocab-jp">~に興味がある</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">look forward to ~ing</span>
+                    <span class="vocab-jp">~を楽しみにしている</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">take care of ~</span>
+                    <span class="vocab-jp">~の世話をする</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">give up</span>
+                    <span class="vocab-jp">諦める</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">make a difference</span>
+                    <span class="vocab-jp">違いを生む、影響を与える</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">not only A but also B</span>
+                    <span class="vocab-jp">AだけでなくBも</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">How long ~?</span>
+                    <span class="vocab-jp">どのくらいの期間~?</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">How far ~?</span>
+                    <span class="vocab-jp">どのくらいの距離~?</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">It takes ~ to ...</span>
+                    <span class="vocab-jp">...するのに~かかる</span>
+                </div>
+            </div>
+            
+            <div class="vocab-list">
+                <h3>重要文法表現</h3>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">have/has been to ~</span>
+                    <span class="vocab-jp">~に行ったことがある(現在完了・経験)</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">have/has never ~</span>
+                    <span class="vocab-jp">一度も~したことがない</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">to + 動詞の原形</span>
+                    <span class="vocab-jp">~するために(不定詞・副詞的用法)</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">It is ~ (for 人) to ...</span>
+                    <span class="vocab-jp">(人にとって)...することは~だ</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">If ~, ... will ...</span>
+                    <span class="vocab-jp">もし~なら、...だろう(条件文)</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">too ~ to ...</span>
+                    <span class="vocab-jp">~すぎて...できない</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">~ enough to ...</span>
+                    <span class="vocab-jp">...するのに十分~だ</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">ask/tell/want + 人 + to ~</span>
+                    <span class="vocab-jp">人に~するよう頼む/言う/望む</span>
+                </div>
+            </div>
+            
+            <div class="vocab-list">
+                <h3>接続表現</h3>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">First, / Second, / Finally,</span>
+                    <span class="vocab-jp">第一に、第二に、最後に</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">For example,</span>
+                    <span class="vocab-jp">例えば</span>
+                </div>
+                
+                <div class="vocab-item">
+                    <span class="vocab-en">However,</span>
+                    <span
